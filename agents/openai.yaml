@@ -1,0 +1,4 @@
+interface:
+  display_name: "MTA PR Review"
+  short_description: "Revisa PRs e verifica se os testes detectam falhas"
+  default_prompt: "Use $mta-pr-review-skill para revisar este PR e avaliar se os testes detectam regressões reais."

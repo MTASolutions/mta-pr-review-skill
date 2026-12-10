@@ -1,0 +1,102 @@
+---
+name: mta-pr-review-skill
+description: >-
+  Revisar PRs e avaliar se os testes detectam regressões reais.
+  Usar ao analisar ou reanalisar PRs, auditar testes ou criar/corrigir testes
+  solicitados nesse contexto. Verifica regras de negócio, integração e a
+  capacidade dos testes de falhar com comportamentos errados. Não transforma
+  uma revisão em autorização para alterar código ou publicar comentários.
+---
+
+# MTA PR Review Skill
+
+Priorize padrões existentes, correção funcional, segurança, manutenibilidade
+e performance, nessa ordem. Julgue a proteção oferecida pelos testes, sem
+atribuir intenção a seus autores. Aplique os mesmos critérios aos testes do
+time, aos que você escreveu e aos adicionados durante a própria revisão.
+
+## Fixar o objeto da revisão
+
+- Leia as instruções locais. Identifique repositório, PR, branch base, SHA
+  base/head e escopo solicitado; não confunda alterações locais com o PR.
+  Use o merge-base para delimitar as alterações da branch quando aplicável.
+- Consulte a descrição e os requisitos disponíveis. Pergunte somente se faltar
+  uma decisão de negócio que impeça uma conclusão; continue as verificações
+  independentes. O código e seus testes não provam sozinhos qual deveria ser a regra.
+- Histórico de conversas e revisões anteriores oferece pistas, não conclusões.
+  Revalide cada apontamento na versão atual e diferencie defeitos introduzidos,
+  problemas preexistentes e correções já realizadas.
+- Leia o diff e siga o fluxo afetado: entradas, chamadores, regras, persistência,
+  efeitos externos e resposta ao usuário. Confira API/front, contratos,
+  permissões e configuração de deploy quando a mudança alcançar essas fronteiras.
+  Explore além do diff somente para esclarecer um impacto concreto.
+
+## Auditar os testes como parte da revisão
+
+Leia [references/test-quality.md](references/test-quality.md) antes de avaliar
+ou escrever testes. Não conclua que uma mudança está protegida porque há
+arquivos de teste, muitos casos, cobertura alta ou CI verde.
+
+Para cada comportamento crítico alterado, estabeleça:
+
+1. A regra esperada e sua fonte, independente da implementação em revisão.
+2. Um cenário e seu resultado observável, incluindo efeitos proibidos.
+3. Qual teste executa o código real responsável e qual asserção detecta a falha.
+4. Uma implementação plausível e errada que deveria fazer esse teste falhar.
+
+Avalie testes novos e existentes que alegam proteger o fluxo. Procure mocks
+que removem a própria regra, expectativas copiadas do algoritmo e testes que
+confirmam chamadas internas sem verificar o resultado necessário. Reconheça
+testes unitários legítimos e registre exatamente quais fronteiras não cobrem.
+
+Quando houver dúvida material sobre a proteção de uma regra crítica, tente
+uma contraprova pequena em ambiente isolado, conforme a referência. Separe
+evidência executada de análise estática; não afirme que um teste passou com
+código errado sem ter executado essa comparação.
+
+Se criar ou corrigir testes fizer parte do pedido, defina o resultado pela
+regra antes de implementá-los. Em correções de bug, procure demonstrar que o
+teste falha pelo defeito e passa com a correção. Nunca relaxe asserções, troque
+o esperado ou acrescente mocks apenas para deixar a execução verde.
+
+## Validar sem sobrecarregar a máquina
+
+- Confira scripts, configurações e execuções já em andamento antes de validar.
+  Nunca rode lint, typecheck, build ou testes simultaneamente, inclusive entre
+  repositórios, terminais, agentes e sessões. Aguarde uma validação terminar
+  antes da próxima; não use processos em background para contornar essa regra.
+- Durante a implementação, faça somente checagens rápidas necessárias.
+  Concentre a validação final após concluir as mudanças; execute apenas testes
+  dos comportamentos alterados e fluxos diretamente afetados. Amplie por uma
+  falha ou incerteza concreta, nunca por rotina.
+- Use o runner e a configuração reais do projeto. Confira se os testes de
+  integração usam uma seleção separada; executar só os unitários pode excluí-los.
+  Use execução sequencial e limite os workers pelos parâmetros suportados.
+- Não execute testes que atinjam serviços ou dados de produção. Use isolamento
+  local e dependências externas simuladas. Testar cobrança não autoriza cobrar.
+- Uma falha de ambiente, importação ou compilação não demonstra regressão de
+  negócio. Informe o impedimento e o que ele deixou sem verificar.
+- Confira o SHA do CI. Um resultado de um commit anterior não valida o atual.
+
+## Entregar uma conclusão verificável
+
+Responda em português. Abra com o resultado da revisão e o que o PR muda.
+Liste achados relevantes por severidade, com arquivo/linha, cenário, resultado
+errado, impacto e menor correção adequada aos padrões do projeto. Diferencie
+defeito funcional confirmado, lacuna de proteção dos testes e sugestão.
+
+Inclua uma avaliação curta dos testes dos comportamentos críticos. Use uma
+tabela quando facilitar: regra/cenário, teste/asserção, proteção e lacuna.
+Qualifique a evidência como executada, inspecionada ou não verificada. Se houver
+contraprova, informe a alteração errada e se o teste a detectou.
+
+Justifique bloqueadores pelo impacto e pela evidência. Uma lacuna crítica de
+validação pode impedir recomendar merge, mas não é prova de bug em produção.
+Ausência de teste em mudança trivial e preferências de estilo não são motivos
+automáticos para bloquear. Não invente achados para preencher o relatório;
+aceite revisões sem problemas e explicite limites relevantes.
+
+Finalize com validações executadas e próximos passos concretos. Quantidade de
+testes não substitui explicar o que foi protegido. Revisar não autoriza editar,
+fazer commit, push, merge, deploy nem publicar comentários; preserve qualquer
+autorização adicional que o usuário já tenha dado.
