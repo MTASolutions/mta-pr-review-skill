@@ -49,7 +49,9 @@ Use $mta-pr-review-skill para criar o teste de regressão deste bug.
 Demonstre que falha pelo defeito e passa com a correção, quando viável.
 ```
 
-A skill também pode ser selecionada automaticamente em pedidos compatíveis.
+Sua seleção automática está habilitada (`allow_implicit_invocation: true`).
+Pedidos como "analisa este PR" ou "revise os testes deste PR" podem selecionar
+a skill pela descrição, sem precisar mencionar `$mta-pr-review-skill`.
 As instruções locais e o escopo autorizado continuam valendo. Uma revisão
 gera um relatório; alterações, comentários no GitHub, commits e merges
 dependem do que o usuário solicitou.
