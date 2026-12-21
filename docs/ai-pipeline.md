@@ -8,7 +8,7 @@ Quatro sessões do Codex CLI acompanham a mesma entrega. Review examina o códig
 
 ## Contratos entre sessões
 
-Os nomes de arquivo do diagrama e da tabela são relativos a `.ai-handoff/pr-<numero>-<autor>/`, por exemplo `.ai-handoff/pr-142-joao/`. Sem PR, use `.ai-handoff/<branch>-<autor>/`. Todas as sessões usam a mesma raiz de workspace. `escopo.md` identifica o repositório, PR, título, branch e autor. Se PRs de repositórios distintos tiverem o mesmo número e autor, a segunda pasta recebe o sufixo `--<org>-<repo>`. Use uma conversa por PR em cada papel. PRs complementares permanecem ligados por referência e SHAs, cada qual com seu ledger e seus relatórios.
+Os nomes de arquivo do diagrama e da tabela são relativos a `.ai-handoff/pr-<numero>-<autor>/`, por exemplo `.ai-handoff/pr-142-joao/`. Sem PR, use `.ai-handoff/<branch>-<autor>/`. Todas as sessões usam a mesma raiz de workspace. `escopo.md` identifica o repositório, PR, título, branch e autor. Se PRs de repositórios distintos tiverem o mesmo número e autor, a segunda pasta recebe o sufixo `--<org>-<repo>`. Use uma conversa por papel a cada três ou quatro PRs. Registre os IDs por lote em `.ai-handoff/sessoes.md`. PRs complementares permanecem ligados por referência e SHAs, cada qual com seu ledger e seus relatórios.
 
 | Sessão | O que lê | O que entrega | Atuação no produto |
 | --- | --- | --- | --- |
@@ -37,4 +37,4 @@ No fluxo coordenado do Locavibe, o Orquestrador avisa a sessão de vídeos após
 
 No Locavibe, cada conversa mantém um resumo em `api/.codex/docs/`, seguindo o modelo usado em `api/.claude/docs/`. Consulte `indice-conversas.md` pelo tema ou ID. O resumo preserva objetivo, decisões, evidências e pendências ao longo da conversa. Para saber qual sessão deve agir agora numa entrega específica, consulte o `ledger.md` daquele PR.
 
-Antes de `/new`, releia o resumo da conversa e o índice, abra os arquivos entregues pela sua etapa e confira PR, autor, versão, resultado e evidências. Registre o próximo responsável e envie o caminho absoluto do handoff. Um novo PR começa em uma conversa limpa. A etapa anterior pode continuar nas outras sessões.
+Antes de `/new`, releia o resumo da conversa e o índice, abra os arquivos entregues pela sua etapa e confira PR, autor, versão, resultado e evidências. Registre o próximo responsável e envie o caminho absoluto do handoff. Dentro do lote, abra a pasta do próximo PR e confira seu escopo e SHA. Ao iniciar outra conversa no mesmo terminal, envie o nome do papel. A sessão se registra e a Orquestração distribui os destinos e os handoffs pendentes.
