@@ -100,3 +100,9 @@ Finalize com validações executadas e próximos passos concretos. Quantidade de
 testes não substitui explicar o que foi protegido. Revisar não autoriza editar,
 fazer commit, push, merge, deploy nem publicar comentários; preserve qualquer
 autorização adicional que o usuário já tenha dado.
+
+## Entregar à sessão de orquestração
+
+Em workspace com fluxo de orquestração configurado, resolva a pasta da entrega conforme o AGENTS.md. Ao concluir, inclusive com impedimento, grave seu relatório em `review.md` nessa pasta. Aceite um handoff no chat quando a pessoa usar a skill avulsa. Mantenha as evidências e os relatórios duráveis previstos no projeto.
+
+Identifique task, PRs e base/head por repositório, objetivo, veredito (aprovado, aprovado com ressalvas, reprovado ou bloqueado) e validações com seus resultados. Atribua IDs estáveis REV-01, REV-02 etc. aos achados e preserve os anteriores nas reanálises. Inclua tipo, severidade, arquivo/linha, regra, impacto, evidência e correção sugerida. Destaque cenários de runtime pendentes para QA. Em revisão parcial, identifique os componentes cobertos e preserve os resultados dos demais com seus respectivos SHAs. Resuma no chat o veredito, bloqueadores e caminho do relatório. Siga a regra local de comunicação da liberação técnica.

@@ -69,6 +69,7 @@ executados sequencialmente e limitados aos fluxos relevantes.
 
 ## Estrutura
 
+- [Pipeline de entrega com quatro sessões](docs/ai-pipeline.md) — papéis, arquivos de handoff e critérios para liberação técnica.
 - [SKILL.md](SKILL.md): instruções da revisão.
 - [references/test-quality.md](references/test-quality.md): critérios,
   exemplos e procedimento de contraprova.
